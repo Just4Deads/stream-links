@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мої профілі</title>
+<title>trt_krb | Мої профілі</title>
 
 <style>
 * {
@@ -13,59 +13,160 @@
 
 html, body {
     margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #000000;
+    min-height: 100%;
     font-family: Arial, sans-serif;
 }
 
 body {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 25px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(145, 70, 255, 0.22), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(83, 252, 24, 0.13), transparent 45%),
+        linear-gradient(135deg, #080812, #11111f 55%, #080d0b);
+    color: white;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 25px rgba(145, 70, 255, 0.45);
+}
+
+.subtitle {
+    color: #a7a7b8;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 45px;
 }
 
 .links {
     display: flex;
     flex-direction: column;
-    gap: 70px;
-    padding: 70px 80px;
-    background: #000000;
+    gap: 22px;
 }
 
-a {
+.link {
     display: flex;
     align-items: center;
-    gap: 14px;
-    color: #ffffff;
-    font-size: 80px;
-    font-weight: bold;
+    justify-content: center;
+    gap: 18px;
+    padding: 23px;
+    border-radius: 18px;
+    color: white;
     text-decoration: none;
-    white-space: nowrap;
+    font-size: 25px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    transition: 0.25s ease;
 }
 
-a:hover {
-    opacity: 0.75;
-    transform: scale(1.05);
+.link img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
 }
 
-.emoji {
-    font-size: 80px;
+.twitch {
+    box-shadow: 0 0 25px rgba(145,70,255,0.08);
+}
+
+.twitch:hover {
+    border-color: #9146FF;
+    background: rgba(145,70,255,0.15);
+    box-shadow: 0 0 30px rgba(145,70,255,0.25);
+    transform: translateY(-4px);
+}
+
+.kick {
+    box-shadow: 0 0 25px rgba(83,252,24,0.06);
+}
+
+.kick:hover {
+    border-color: #53FC18;
+    background: rgba(83,252,24,0.10);
+    box-shadow: 0 0 30px rgba(83,252,24,0.2);
+    transform: translateY(-4px);
+}
+
+.footer {
+    margin-top: 40px;
+    color: #686879;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 38px;
+    }
+
+    .link {
+        font-size: 21px;
+        padding: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="links">
+<div class="container">
 
-<a href="https://www.twitch.tv/trt_krb" target="_blank">
-<span class="emoji">🟣</span> Twitch
-</a>
+    <div class="logo">trt_krb</div>
+    <div class="subtitle">Мої стрім-платформи</div>
 
-<a href="https://kick.com/trt-krb" target="_blank">
-<span class="emoji">🟢</span> Kick
-</a>
+    <div class="links">
+
+        <a class="link twitch"
+           href="https://www.twitch.tv/trt_krb"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="https://cdn.simpleicons.org/twitch/9146FF"
+                 alt="Twitch">
+            Twitch
+        </a>
+
+        <a class="link kick"
+           href="https://kick.com/trt-krb"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="https://cdn.simpleicons.org/kick/53FC18"
+                 alt="Kick">
+            Kick
+        </a>
+
+    </div>
+
+    <div class="footer">FOLLOW • WATCH • SUPPORT</div>
 
 </div>
 </body>
